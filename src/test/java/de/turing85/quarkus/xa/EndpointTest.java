@@ -1,7 +1,6 @@
 package de.turing85.quarkus.xa;
 
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
@@ -35,8 +34,6 @@ import static org.hamcrest.CoreMatchers.is;
 
 @QuarkusTest
 class EndpointTest {
-  private static final String MEDIA_TYPE_APPLICATION_JSON_UTF_8 =
-      "%s;charset=%s".formatted(MediaType.APPLICATION_JSON, StandardCharsets.UTF_8);
   private static final Random RANDOM = new Random();
 
   @Inject
@@ -103,7 +100,7 @@ class EndpointTest {
       // then
           .then()
               .statusCode(is(Response.Status.CREATED.getStatusCode()))
-              .contentType(is(MEDIA_TYPE_APPLICATION_JSON_UTF_8))
+              .contentType(MediaType.APPLICATION_JSON)
               .header(HttpHeaders.LOCATION, is("%s/%d".formatted(url, valueToSend)))
               .body("value", is(valueToSend))
               .extract().body().as(Number.class);
@@ -124,7 +121,7 @@ class EndpointTest {
           .when().get(Long.toString(valueToSend))
           .then()
               .statusCode(is(Response.Status.OK.getStatusCode()))
-              .contentType(is(MEDIA_TYPE_APPLICATION_JSON_UTF_8))
+              .contentType(MediaType.APPLICATION_JSON)
           .extract().body().as(new TypeRef<>() {});
       // @formatter:on
       Truth.assertThat(actualNumbers).hasSize(1);
@@ -153,7 +150,7 @@ class EndpointTest {
       // then
           .then()
               .statusCode(is(Response.Status.INTERNAL_SERVER_ERROR.getStatusCode()))
-              .contentType(is(MEDIA_TYPE_APPLICATION_JSON_UTF_8))
+              .contentType(MediaType.APPLICATION_JSON)
               .body(is(GeneralExceptionMapper.BODY));
       // @formatter:on
 
@@ -168,7 +165,7 @@ class EndpointTest {
           .when().get(Long.toString(valueToSend))
           .then()
               .statusCode(is(Response.Status.OK.getStatusCode()))
-              .contentType(is(MEDIA_TYPE_APPLICATION_JSON_UTF_8))
+              .contentType(MediaType.APPLICATION_JSON)
           .extract().body().as(new TypeRef<>() {});
       // @formatter:on
       Truth.assertThat(actualNumbers).hasSize(0);
